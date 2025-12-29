@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Your Name — Role. Portfolio, experience, projects, and contact." />
+  <title>Your Name — Professional Website</title>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Your Name — Professional Website" />
+  <meta property="og:description" content="Role, projects, experience, and contact." />
+  <meta property="og:type" content="website" />
+
+  <!-- Minimal favicon (optional) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%91%8B%3C/text%3E%3C/svg%3E">
+
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --panel:#0f1629;
+      --text:#e8eefc;
+      --muted:#b6c2e2;
+      --border:rgba(232,238,252,.12);
+      --accent:#7aa2ff;
+      --accent2:#2fe3c0;
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1080px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(122,162,255,.25), transparent 60%),
+        radial-gradient(900px 600px at 90% 0%, rgba(47,227,192,.18), transparent 55%),
+        radial-gradient(900px 600px at 60% 110%, rgba(122,162,255,.14), transparent 60%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 70px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(to bottom, rgba(11,15,25,.75), rgba(11,15,25,.25));
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+    }
+    .avatar{
+      width:34px; height:34px; border-radius:50%;
+      background:
+        radial-gradient(circle at 30% 30%, var(--accent), transparent 60%),
+        radial-gradient(circle at 70% 70%, var(--accent2), transparent 55%),
+        rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+    }
+    .brand strong{font-size:14px; letter-spacing:.2px}
+    .brand span{display:block; font-size:12px; color:var(--muted)}
+    .links{display:flex; gap:14px; flex-wrap:wrap}
+    .links a{
+      text-decoration:none;
+      font-size:13px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+    }
+    .links a:hover{color:var(--text); border-color:var(--border); background:rgba(255,255,255,.03)}
+    .hero{
+      padding:52px 0 14px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:26px;
+      align-items:start;
+    }
+    @media (max-width: 860px){
+      .hero{grid-template-columns:1fr; padding-top:34px}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-main{padding:28px}
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      box-shadow:0 0 16px rgba(122,162,255,.6);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px;
+      line-height:1.1;
+      letter-spacing:-.6px;
+    }
+    @media (max-width: 520px){ h1{font-size:36px} }
+    .subtitle{color:var(--muted); font-size:16px; max-width:60ch}
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+      text-decoration:none;
+      font-size:14px;
+      transition: transform .08s ease, background .15s ease;
+      user-select:none;
+    }
+    .btn:hover{background:rgba(255,255,255,.06)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{
+      border-color: rgba(122,162,255,.35);
+      background: linear-gradient(90deg, rgba(122,162,255,.22), rgba(47,227,192,.14));
+    }
+    .btn small{color:var(--muted); font-weight:500}
+    .hero-side{padding:22px}
+    .side-title{margin:0 0 12px; font-size:14px; color:var(--muted); letter-spacing:.25px}
+    .pillgrid{display:grid; gap:10px}
+    .pill{
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:rgba(0,0,0,.18);
+    }
+    .pill strong{display:block; font-size:13px}
+    .pill span{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+    section{margin-top:24px}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+      margin:18px 0 12px;
+    }
+    h2{margin:0; font-size:18px}
+    .hint{color:var(--muted); font-size:13px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .col-6{grid-column: span 6}
+    .col-4{grid-column: span 4}
+    .col-12{grid-column: span 12}
+    @media (max-width: 860px){
+      .col-6,.col-4{grid-column: span 12}
+    }
+    .item{padding:18px}
+    .item h3{margin:0 0 6px; font-size:16px}
+    .item p{margin:0; color:var(--muted); font-size:14px}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .tag{
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+    }
+    .meta{margin-top:10px; display:flex; gap:10px; flex-wrap:wrap}
+    .meta a{color:var(--text)}
+    .footer{
+      margin-top:34px;
+      padding-top:18px;
+      border-top:1px solid var(--border);
+      color:var(--muted);
+      font-size:13px;
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+    /* reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      *{scroll-behavior:auto!important; transition:none!important}
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Your Name",
+    "jobTitle":"Your Role",
+    "url":"https://yourdomain.com",
+    "sameAs":[
+      "https://www.linkedin.com/in/yourhandle",
+      "https://github.com/yourhandle"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <div class="nav" role="navigation" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <strong>Your Name</strong>
+          <span>Your Role • City, ST</span>
+        </div>
+      </a>
+      <div class="links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+        <a href="#resume" id="resumeLink">Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="card hero-main">
+        <div class="kicker"><span class="dot" aria-hidden="true"></span>Available for opportunities <span class="sr-only">status indicator</span></div>
+        <h1>Hi, I’m <span style="background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;">Your Name</span>.</h1>
+        <p class="subtitle">
+          I’m a <strong>Your Role</strong> who builds <strong>specific outcome</strong> using <strong>your core skills</strong>.
+          I care about clarity, reliability, and measurable impact.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#projects" aria-label="View projects">
+            View Projects <small>↓</small>
+          </a>
+          <a class="btn" href="mailto:you@example.com" aria-label="Email Your Name">
+            Email <small>you@example.com</small>
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/yourhandle" target="_blank" rel="noreferrer">
+            LinkedIn <small>↗</small>
+          </a>
+          <a class="btn" href="https://github.com/yourhandle" target="_blank" rel="noreferrer">
+            GitHub <small>↗</small>
+          </a>
+        </div>
+      </div>
+
+      <aside class="card hero-side" aria-label="Highlights">
+        <p class="side-title">Highlights</p>
+        <div class="pillgrid">
+          <div class="pill">
+            <strong>Focus</strong>
+            <span>What you specialize in (e.g., product analytics, full-stack, ML, design systems)</span>
+          </div>
+          <div class="pill">
+            <strong>Proof</strong>
+            <span>1–2 measurable wins (e.g., “Cut costs 18%”, “Shipped X to 50k users”)</span>
+          </div>
+          <div class="pill">
+            <strong>Stack</strong>
+            <span>Tools you use (e.g., Python, TypeScript, React, SQL, AWS)</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-label="Projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <div class="hint">Pick 3–6 best pieces. Add numbers, demos, and outcomes.</div>
+      </div>
+
+      <div class="grid">
+        <article class="card item col-6">
+          <h3>Project Name — Outcome-driven headline</h3>
+          <p>
+            1–2 sentences: what it is, who it’s for, and what changed. Include measurable impact if possible.
+          </p>
+          <div class="tags">
+            <span class="tag">Tech/Skill</span><span class="tag">Tech/Skill</span><span class="tag">Domain</span>
+          </div>
+          <div class="meta">
+            <a href="#" target="_blank" rel="noreferrer">Live Demo ↗</a>
+            <a href="#" target="_blank" rel="noreferrer">Code ↗</a>
+            <a href="#" target="_blank" rel="noreferrer">Case Study ↗</a>
+          </div>
+        </article>
+
+        <article class="card item col-6">
+          <h3>Project Name — What makes it notable</h3>
+          <p>
+            Mention constraints: performance, scale, UX, reliability, security, etc. Add a result.
+          </p>
+          <div class="tags">
+            <span class="tag">Tech/Skill</span><span class="tag">Tech/Skill</span><span class="tag">Domain</span>
+          </div>
+          <div class="meta">
+            <a href="#" target="_blank" rel="noreferrer">Live Demo ↗</a>
+            <a href="#" target="_blank" rel="noreferrer">Code ↗</a>
+          </div>
+        </article>
+
+        <article class="card item col-4">
+          <h3>Project Name</h3>
+          <p>Short description + one impressive detail.</p>
+          <div class="tags"><span class="tag">Tag</span><span class="tag">Tag</span></div>
+        </article>
+
+        <article class="card item col-4">
+          <h3>Project Name</h3>
+          <p>Short description + one impressive detail.</p>
+          <div class="tags"><span class="tag">Tag</span><span class="tag">Tag</span></div>
+        </article>
+
+        <article class="card item col-4">
+          <h3>Project Name</h3>
+          <p>Short description + one impressive detail.</p>
+          <div class="tags"><span class="tag">Tag</span><span class="tag">Tag</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-label="Experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <div class="hint">Lead with impact bullets. Keep it scannable.</div>
+      </div>
+
+      <div class="grid">
+        <div class="card item col-12">
+          <h3>Company — Title <span style="color:var(--muted); font-weight:500;">• 2023–Present</span></h3>
+          <p>
+            • Achievement with metric (e.g., “Improved conversion by 12% by …”)<br/>
+            • Ownership area (e.g., “Led X; collaborated with Y”)<br/>
+            • Technical/strategic highlight
+          </p>
+          <div class="tags"><span class="tag">Skill</span><span class="tag">Skill</span><span class="tag">Skill</span></div>
+        </div>
+
+        <div class="card item col-12">
+          <h3>Company — Title <span style="color:var(--muted); font-weight:500;">• 2021–2023</span></h3>
+          <p>
+            • Achievement with metric<br/>
+            • Ownership area<br/>
+            • Technical/strategic highlight
+          </p>
+          <div class="tags"><span class="tag">Skill</span><span class="tag">Skill</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="writing" aria-label="Writing">
+      <div class="section-head">
+        <h2>Writing</h2>
+        <div class="hint">Optional: add talks, podcasts, or newsletters here.</div>
+      </div>
+
+      <div class="grid">
+        <a class="card item col-6" href="#" target="_blank" rel="noreferrer" style="text-decoration:none">
+          <h3>Article Title</h3>
+          <p>What it’s about (1 sentence). Why it matters (1 phrase).</p>
+          <div class="tags"><span class="tag">Topic</span><span class="tag">Topic</span></div>
+        </a>
+
+        <a class="card item col-6" href="#" target="_blank" rel="noreferrer" style="text-decoration:none">
+          <h3>Article Title</h3>
+          <p>What it’s about (1 sentence). Why it matters (1 phrase).</p>
+          <div class="tags"><span class="tag">Topic</span><span class="tag">Topic</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-label="Contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <div class="hint">Fastest response: email.</div>
+      </div>
+
+      <div class="grid">
+        <div class="card item col-12">
+          <p style="margin:0 0 10px; color:var(--muted)">
+            Want to collaborate or chat? Send a note with what you’re building and how I can help.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="mailto:you@example.com?subject=Hello%20Your%20Name">Email me</a>
+            <a class="btn" href="https://www.linkedin.com/in/yourhandle" target="_blank" rel="noreferrer">Message on LinkedIn ↗</a>
+            <a class="btn" href="https://cal.com/yourhandle" target="_blank" rel="noreferrer">Schedule time ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" aria-label="Resume">
+      <div class="section-head">
+        <h2>Resume</h2>
+        <div class="hint">Tip: export a one-page PDF and link it here.</div>
+      </div>
+      <div class="grid">
+        <div class="card item col-12">
+          <p style="margin:0; color:var(--muted)">
+            Add your resume PDF to the same folder and set the link:
+            <code style="color:var(--text)">./YourName-Resume.pdf</code>
+          </p>
+          <div class="cta-row">
+            <a class="btn" href="./YourName-Resume.pdf" target="_blank" rel="noreferrer">Download Resume (PDF) ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" aria-label="Footer">
+      <span>© <span id="year"></span> Your Name</span>
+      <span>Built with plain HTML • <a href="#top">Back to top ↑</a></span>
+    </footer>
+  </main>
+
+  <script>
+    // Smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.pushState(null, "", id);
+      });
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // If you don't have a resume yet, hide that nav link by uncommenting:
+    // document.getElementById('resumeLink').style.display = "none";
+  </script>
+</body>
+</html>
